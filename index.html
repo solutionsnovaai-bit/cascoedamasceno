@@ -119,9 +119,10 @@
     </div>
   </div>
 
-  <section id="hero" data-screen-label="Hero" style="min-height:100svh;position:relative;display:flex;align-items:{{ heroAlign }};overflow:hidden;background:#F2F1DF;">
+  <section id="hero" data-screen-label="Hero" style="min-height:100svh;position:relative;display:flex;align-items:{{ heroAlign }};overflow:hidden;background:{{ heroBg }};">
     <img ref="{{ heroImgRef }}" src="assets/hero-desktop.jpg" alt="Casco & Damasceno" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 50%;z-index:0;transform:scale(1.06);transition:transform 0.3s ease-out;will-change:transform;display:{{ heroDesktopImgDisplay }};" />
     <div style="position:absolute;top:0;left:0;right:0;height:100svh;display:{{ heroMobileImgDisplay }};background-image:url('assets/hero-mobile.jpg');background-size:cover;background-position:center -40px;background-repeat:no-repeat;transform:scale(1.12);transform-origin:top center;z-index:0;"></div>
+    <div style="position:absolute;left:0;right:0;top:calc(112svh - 150px);bottom:0;display:{{ heroMobileImgDisplay }};background:linear-gradient(to bottom,rgba(213,200,184,0) 0,#D5C8B8 150px);z-index:1;pointer-events:none;"></div>
 
     <div style="position:relative;z-index:2;max-width:1560px;width:100%;margin:0 auto;padding:{{ heroPadTop }} {{ sidePad }} {{ heroPadBottom }};">
     <div ref="{{ heroTextRef }}" style="max-width:640px;">
@@ -623,6 +624,7 @@ class Component extends DCLogic {
       heroPadBottom: isMobile ? 'calc(112px + env(safe-area-inset-bottom))' : '64px',
       heroDesktopImgDisplay: isMobile ? 'none' : 'block',
       heroMobileImgDisplay: isMobile ? 'block' : 'none',
+      heroBg: isMobile ? '#D5C8B8' : '#F2F1DF',
       twoColGrid: isMobile ? '1fr' : '1fr 1fr',
       profileGrid: isMobile ? '1fr' : '7fr 5fr',
       profileTextOrder: isMobile ? '2' : '1',
