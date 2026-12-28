@@ -39,7 +39,7 @@ export default function Topo() {
         <button className="abre-menu" aria-expanded={aberto} aria-controls="menu" onClick={() => setAberto(!aberto)}>{aberto ? "Fechar" : "Menu"}</button>
       </header>
       <div className={`menu${aberto ? " on" : ""}`} id="menu" aria-hidden={!aberto} inert={!aberto}>
-        <ul>{[{ href: "/", label: "Início" }, ...menu].map((m) => <li key={m.href}><Elo href={m.href} nome={m.label} aria-current={atual(m.href)} onClick={() => setAberto(false)}>{m.label}</Elo></li>)}</ul>
+        <ul>{[{ href: "/", label: "Início" }, ...menu].map((m) => <li key={m.href}><Elo href={m.href} nome={m.label} aria-current={atual(m.href)} onClick={() => { if (rota === m.href) setAberto(false); }}>{m.label}</Elo></li>)}</ul>
         <div className="menu-pe"><Botao href={zapPadrao} tipo="claro">Chamar no WhatsApp</Botao>{advogadas.map((a) => <p key={a.slug}>{a.nome}, {a.numeroLabel}</p>)}</div>
       </div>
     </>

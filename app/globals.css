@@ -78,8 +78,9 @@ html.abriu .abre, html.sem-abre .abre { display: none; }
 .nav a[aria-current]::after { transform: scaleX(1); transform-origin: 0 50%; } .nav .nav-zap { padding: 11px 22px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px currentColor; transition: background .35s, color .35s; }
 @media (hover: hover) { .nav a:not(.nav-zap):hover::after { transform: scaleX(1); transform-origin: 0 50%; } .nav .nav-zap:hover { background: var(--creme); color: var(--vinho); } .topo[data-tom="claro"] .nav-zap:hover { background: var(--bordo); color: var(--creme); } }
 .abre-menu { display: none; min-height: 48px; padding: 0 4px; font-weight: 540; }
-.menu { position: fixed; inset: 0; z-index: 70; background: var(--bordo); color: var(--creme); --fio: rgb(244 236 224 / .3); padding: 120px var(--m) max(28px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; overflow-y: auto; clip-path: ellipse(0 0 at 100% 0); visibility: hidden; transition: clip-path .8s var(--corte), visibility 0s .8s; }
-.menu.on { clip-path: ellipse(170% 150% at 100% 0); visibility: visible; transition: clip-path .85s var(--corte); }
+.menu { position: fixed; inset: 0; z-index: 70; background: var(--bordo); color: var(--creme); --fio: rgb(244 236 224 / .3); padding: 120px var(--m) max(28px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; overflow-y: auto; clip-path: ellipse(0 0 at 100% 0); visibility: hidden; transition: clip-path .42s var(--corte), visibility 0s .42s; }
+.menu.on { clip-path: ellipse(170% 150% at 100% 0); visibility: visible; transition: clip-path .5s var(--corte); }
+html.muda .menu { transition: none; }
 .menu ul { padding-top: 0; } .menu li a { display: block; padding: 4px 0; font-family: "Cormorant", Georgia, serif; font-weight: 500; letter-spacing: -.035em; font-size: clamp(2.7rem, min(13.6vw, 8.4vh), 5.6rem); line-height: 1; } .menu li a[aria-current] { font-style: italic; color: var(--blush); }
 .menu-pe { display: grid; gap: 8px; justify-items: start; } .menu-pe .bt { margin-bottom: 14px; }
 @media (max-width: 1080px) { .nav { display: none; } .abre-menu { display: inline-flex; align-items: center; } .topo.aberto { color: var(--creme); } .topo.aberto::before { opacity: 0; } }

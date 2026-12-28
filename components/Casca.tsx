@@ -5,6 +5,7 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { desenhaPano } from "@/lib/pano";
+import { menu } from "@/lib/site";
 import { CD } from "./marca";
 
 type Ctx = { ir: (href: string, nome?: string) => void; pronto: boolean; lenis: () => Lenis | null };
@@ -46,13 +47,13 @@ export default function CascaProvider({ children }: { children: ReactNode }) {
     return () => { gsap.ticker.remove(t); l.destroy(); lenis.current = null; };
   }, []);
 
-  const pano = useCallback((abrir: boolean, dur: number) => new Promise<void>((fim) => {
+  const pano = useCallback((abrir: boolean, dur: number, ease = abrir ? "power3.inOut" : "power2.out") => new Promise<void>((fim) => {
     const c = cv.current, caixa = cx.current; if (!c || !caixa) return fim();
     const g = c.getContext("2d"); if (!g) return fim();
     const k = Math.min(window.devicePixelRatio || 1, 1.5), w = innerWidth, h = innerHeight;
     c.width = w * k; c.height = h * k; g.setTransform(k, 0, 0, k, 0, 0);
     desenhaPano(g, w, h, 0, abrir); caixa.classList.add("on"); const o = { p: 0 };
-    gsap.to(o, { p: 1, duration: dur, ease: abrir ? "power3.inOut" : "power2.inOut", onUpdate: () => desenhaPano(g, w, h, o.p, abrir), onComplete: () => { if (abrir) { caixa.classList.remove("on"); g.clearRect(0, 0, w, h); } fim(); } });
+    gsap.to(o, { p: 1, duration: dur, ease, onUpdate: () => desenhaPano(g, w, h, o.p, abrir), onComplete: () => { if (abrir) { caixa.classList.remove("on"); g.clearRect(0, 0, w, h); } fim(); } });
   }), []);
 
   // abertura da primeira visita: o logo se monta em CSS (não depende do JS) e o pano abre para a página
@@ -93,20 +94,27 @@ export default function CascaProvider({ children }: { children: ReactNode }) {
     }
     if (e.ocupado) return;
     if (menosMovimento()) { router.push(href); return; }
-    e.ocupado = true; e.destino = u.pathname; lenis.current?.stop();
-    if (rot.current) { rot.current.textContent = nome || ""; gsap.set(rot.current, { yPercent: 125, opacity: 1 }); }
-    router.prefetch(href);
-    await pano(false, 0.68);
-    if (rot.current) gsap.to(rot.current, { yPercent: 0, duration: 0.55, ease: "power4.out" });
+    const html = document.documentElement;
+    e.ocupado = true; e.destino = u.pathname; lenis.current?.stop(); html.classList.add("muda"); router.prefetch(href);
+    if (rot.current) { gsap.killTweensOf(rot.current); rot.current.textContent = nome || ""; gsap.fromTo(rot.current, { yPercent: 125, opacity: 1 }, { yPercent: 0, duration: 0.42, ease: "power3.out", delay: 0.08 }); }
+    await pano(false, 0.4);
     const chegou = new Promise<void>((r) => { e.saiu = r; });
     router.push(href);
     await Promise.race([chegou, new Promise((r) => setTimeout(r, 6000))]);
-    await new Promise((r) => setTimeout(r, 300));
-    if (rot.current) gsap.to(rot.current, { yPercent: -125, duration: 0.36, ease: "power3.in" });
-    await new Promise((r) => setTimeout(r, 300));
-    lenis.current?.start(); e.ocupado = false;
-    pano(true, 1);
+    // a página já está atrás do pano: espera só a foto de abertura, com limite curto
+    const foto = document.querySelector<HTMLImageElement>('main img[fetchpriority="high"]');
+    if (foto) await Promise.race([foto.decode().catch(() => {}), new Promise((r) => setTimeout(r, 350))]);
+    if (rot.current) gsap.to(rot.current, { yPercent: -125, duration: 0.26, ease: "power2.in", overwrite: true });
+    lenis.current?.start(); e.ocupado = false; html.classList.remove("muda");
+    pano(true, 0.7, "power2.out");
   }, [pano, router]);
+
+  // com a página parada, deixa as páginas do menu prontas antes do clique
+  useEffect(() => {
+    if (!pronto) return;
+    const id = setTimeout(() => menu.forEach((m) => router.prefetch(m.href)), 900);
+    return () => clearTimeout(id);
+  }, [pronto, router]);
 
   const antes = useRef(rota);
   useEffect(() => {

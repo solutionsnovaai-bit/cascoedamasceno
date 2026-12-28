@@ -47,11 +47,11 @@ export default function Filme({ base, total: qtd, altura = 260, caps, alt, topo 
       if (ims[i] || !vivo) return r();
       const im = new Image(); im.decoding = "async"; ims[i] = im;
       im.onload = () => { (i === 0 && im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => { ok[i] = true; suja = true; r(); }); };
-      im.onerror = () => { ims[i] = undefined; r(); }; im.src = `${base}/${dir}/${String(i).padStart(3, "0")}.webp`;
+      im.onerror = () => { ims[i] = undefined; r(); }; im.src = `${base}/${dir}/${String(i).padStart(3, "0")}.webp?v=2`;
     });
     // ordem: primeiro, último, depois a grade vai ficando mais fina
     const ordem: number[] = [0, total - 1]; for (const p of [16, 8, 4, 2, 1]) for (let i = 0; i < total; i += p) if (!ordem.includes(i)) ordem.push(i);
-    const recorte = (i: number) => new Promise<void>((r) => { if (rec[i] || !vivo || i >= nf) return r(); const im = new Image(); im.decoding = "async"; rec[i] = im; im.onload = () => { okF[i] = true; suja = true; r(); }; im.onerror = () => { rec[i] = undefined; r(); }; im.src = `${base}/${dir}f/${String(i).padStart(3, "0")}.webp`; });
+    const recorte = (i: number) => new Promise<void>((r) => { if (rec[i] || !vivo || i >= nf) return r(); const im = new Image(); im.decoding = "async"; rec[i] = im; im.onload = () => { okF[i] = true; suja = true; r(); }; im.onerror = () => { rec[i] = undefined; r(); }; im.src = `${base}/${dir}f/${String(i).padStart(3, "0")}.webp?v=2`; });
     let chegou: () => void = () => {}; const perto = new Promise<void>((r) => { chegou = r; });
     const longe = new IntersectionObserver(([e]) => { if (e.isIntersecting) { chegou(); longe.disconnect(); } }, { rootMargin: "220% 0px" }); longe.observe(raiz.current!);
     (async () => {
@@ -76,8 +76,8 @@ export default function Filme({ base, total: qtd, altura = 260, caps, alt, topo 
     <section className="filme" ref={raiz} data-filme data-tom="escuro" data-livre style={{ height: `${altura}vh`, "--topo": `${topo * 100}%` } as CSSProperties}>
       <div className="palco">
         <picture>
-          <source media="(max-width: 860px) and (orientation: portrait)" srcSet={`${base}/m/000.webp`} />
-          <img src={`${base}/d/000.webp`} alt={alt} fetchPriority="high" />
+          <source media="(max-width: 860px) and (orientation: portrait)" srcSet={`${base}/m/000.webp?v=2`} />
+          <img src={`${base}/d/000.webp?v=2`} alt={alt} fetchPriority="high" />
         </picture>
         <canvas ref={tela} aria-hidden="true" />
         {atras ? <div className="atras" ref={fundo}>{atras}</div> : null}
