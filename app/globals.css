@@ -223,3 +223,7 @@ html.trava .balao { visibility: hidden; opacity: 0; } @media (max-width: 860px) 
 
 @media (min-width: 600px) and (max-width: 860px) and (orientation: portrait) { .nome-g { bottom: 60%; font-size: 20vw; } }
 @media (max-width: 860px) { .botoes .bt { font-size: 1rem; padding-inline: 22px; } }
+
+/* abertura em tela deitada: o texto cabe sempre na metade de baixo, sem encostar no nome */
+@media (orientation: landscape) { .abertura .t3 { font-size: clamp(1.5rem, min(3.9vw, 6.9vh), 4.5rem); } .ab-lado { margin-top: clamp(10px, 2.4vh, 34px); gap: clamp(10px, 2.4vh, 30px); } }
+@media (orientation: landscape) and (max-height: 760px) { .ab-lado p { max-width: none; } .abertura { padding-bottom: clamp(16px, 4vh, 40px); } }
