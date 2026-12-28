@@ -10,9 +10,16 @@ export default function Filme({ base, total: qtd, altura = 260, caps, alt, topo 
   const raiz = useRef<HTMLElement>(null), tela = useRef<HTMLCanvasElement>(null), telaF = useRef<HTMLCanvasElement>(null), fundo = useRef<HTMLDivElement>(null);
   const [cap, setCap] = useState(caps[0]?.de === 0 ? 0 : -1); // -1: voo limpo, sem texto nem véu
 
+  const [pe, setPe] = useState<boolean | null>(null); // tela em pé: troca de filme se o aparelho girar; aba ainda sem tamanho espera
   useEffect(() => {
+    const q = window.matchMedia("(max-width: 860px) and (orientation: portrait)"), ve = () => { if (innerWidth > 0 && innerHeight > 0) setPe(q.matches); };
+    ve(); addEventListener("resize", ve); q.addEventListener("change", ve); return () => { removeEventListener("resize", ve); q.removeEventListener("change", ve); };
+  }, []);
+
+  useEffect(() => {
+    if (pe === null) return;
     gsap.registerPlugin(ScrollTrigger);
-    const c = tela.current!, g = c.getContext("2d", { alpha: false })!, mob = window.matchMedia("(max-width: 860px) and (orientation: portrait)").matches;
+    const c = tela.current!, g = c.getContext("2d", { alpha: false })!, mob = pe;
     const dir = mob ? "m" : "d", total = qtd[dir], ims: (HTMLImageElement | undefined)[] = new Array(total), ok: boolean[] = new Array(total).fill(false);
     const cf = telaF.current, gf = cf?.getContext("2d") ?? null, nf = frente?.[dir] ?? 0, rec: (HTMLImageElement | undefined)[] = [], okF: boolean[] = [];
     let alvo = 0, atual = 0, suja = true, vivo = true, visivel = true, W = 0, H = 0;
@@ -58,11 +65,12 @@ export default function Filme({ base, total: qtd, altura = 260, caps, alt, topo 
       const n = Math.round(atual); if (n !== ult) { ult = n; const s = d < 0 ? -1 : 1; for (let k = 1; k < 6; k++) { const j = n + k * s; if (ok[j]) ims[j]!.decode?.().catch(() => {}); } } if (suja) { suja = false; desenha(); } };
     gsap.ticker.add(passo);
     const st = ScrollTrigger.create({ trigger: raiz.current, start: "top top", end: "bottom bottom", onUpdate: (s) => { alvo = Math.min(1, s.progress * folga) * (total - 1); const p = s.progress; let q = -1; caps.forEach((x, i) => { if (p >= x.de && p <= x.ate) q = i; }); setCap(q); } });
+    alvo = atual = Math.min(1, st.progress * folga) * (total - 1);
     const io = new IntersectionObserver(([e]) => { visivel = e.isIntersecting; suja = true; }); io.observe(raiz.current!);
     const ro = new ResizeObserver(mede); ro.observe(c);
     return () => { vivo = false; gsap.ticker.remove(passo); st.kill(); io.disconnect(); longe.disconnect(); ro.disconnect(); ims.forEach((i) => { if (i) { i.onload = null; i.onerror = null; } }); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [base, qtd.d, qtd.m, topo, folga, frente?.d, frente?.m]);
+  }, [pe, base, qtd.d, qtd.m, topo, folga, frente?.d, frente?.m]);
 
   return (
     <section className="filme" ref={raiz} data-filme data-tom="escuro" data-livre style={{ height: `${altura}vh`, "--topo": `${topo * 100}%` } as CSSProperties}>
