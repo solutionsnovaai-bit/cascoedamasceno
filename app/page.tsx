@@ -15,14 +15,14 @@ const duvidas = [d("penal", 0), d("trabalhista", 0), d("familia", 0), d("penal",
 export default function Home() {
   return (
     <>
-      <Filme base="/frames/xicara" total={quadros.xicara} frente={quadros.recorte} altura={430} folga={1.01} alt="Xícara de porcelana branca com o monograma CD sobre linho vinho, com sombra de folhas; a câmera se aproxima até entrar na letra"
+      <Filme base="/frames/xicara" total={quadros.xicara} frente={quadros.recorte} ritmo={quadros.ritmo} resposta={0.34} altura={290} folga={1.01} alt="Xícara de porcelana branca com o monograma CD sobre linho vinho, com sombra de folhas; a câmera se aproxima até entrar na letra"
         atras={<Nomao />}
         caps={[
-          { de: 0, ate: 0.13, classe: "abertura", no: (<>
+          { de: 0, ate: 0.1, classe: "abertura", no: (<>
             <Linhas as="p" className="t3" espera atraso={0.5} linhas={["Toda defesa começa", "numa conversa."]} />
             <Sobe espera atraso={0.75} className="ab-lado"><p>Advocacia penal, trabalhista e de família em São Paulo.</p><Botao href="/contato" tipo="claro" nome="Contato">Marcar uma conversa</Botao></Sobe>
           </>) },
-          { de: 0.25, ate: 0.5, classe: "cap2", no: <p className="t2">Sente.<br />Conte do<br />começo.</p> },
+          { de: 0.17, ate: 0.43, classe: "cap2", no: <p className="t2">Sente.<br />Conte do<br />começo.</p> },
         ]} />
 
       <Cartaz frases={["Uma intimação.", "Uma demissão.", "Uma separação."]} fim="Cada uma pede quem conheça o assunto." />
