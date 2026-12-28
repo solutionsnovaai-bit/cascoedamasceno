@@ -61,15 +61,22 @@ export function Capa({ foto, alt, pos, cima, baixo }: { foto: string; alt: strin
   const r = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = r.current!; gsap.registerPlugin(ScrollTrigger);
-    const c = gsap.context(() => {
+    let fim = () => {}; const c = gsap.context(() => {
       const q = gsap.utils.selector(el), P = q(".palco")[0] as HTMLElement, R = 2560 / 1703;
-      const ini = () => { const W = P.clientWidth, H = P.clientHeight, m = parseFloat(getComputedStyle(q(".em-cima")[0]).paddingLeft); if (W <= 860 && H > W) { const w = W - 2 * m, h = w / R; return { left: m, top: H * 0.7 - h / 2, width: w, height: h }; } const w = Math.min(W * 0.5, (H - 150) * R), h = w / R; return { left: W - m - w, top: (H - h) / 2 + 26, width: w, height: h }; };
-      const t = gsap.timeline({ scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: menosMovimento() ? true : 0.5, invalidateOnRefresh: true, onUpdate: (s) => { el.dataset.tom = s.progress > 0.5 ? "escuro" : "claro"; } } });
-      t.fromTo(q(".janela"), { left: () => ini().left, top: () => ini().top, width: () => ini().width, height: () => ini().height }, { left: 0, top: 0, width: () => P.clientWidth, height: () => P.clientHeight, duration: 0.7, ease: "power2.inOut" }, 0)
+      const J = q(".janela")[0] as HTMLElement, a = { k: 0 };
+      // medida sempre refeita a partir do tamanho atual da tela: vale na chegada, na volta, ao girar e ao redimensionar
+      const poe = () => {
+        const W = P.clientWidth, H = P.clientHeight; if (!W || !H) return; const m = parseFloat(getComputedStyle(q(".em-cima")[0]).paddingLeft), pe = W <= 860 && H > W;
+        const w = pe ? W - 2 * m : Math.min(W * 0.5, (H - 150) * R), h = w / R, x = pe ? m : W - m - w, y = pe ? H * 0.7 - h / 2 : (H - h) / 2 + 26, k = a.k, v = 1 - k;
+        J.style.left = `${(x * v).toFixed(1)}px`; J.style.top = `${(y * v).toFixed(1)}px`; J.style.width = `${(w * v + W * k).toFixed(1)}px`; J.style.height = `${(h * v + H * k).toFixed(1)}px`;
+      };
+      const t = gsap.timeline({ onUpdate: poe, scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: menosMovimento() ? true : 0.5, onRefresh: poe, onUpdate: (s) => { el.dataset.tom = s.progress > 0.5 ? "escuro" : "claro"; } } });
+      const ro = new ResizeObserver(poe); ro.observe(P); fim = () => ro.disconnect(); poe();
+      t.to(a, { k: 1, duration: 0.7, ease: "power2.inOut" }, 0)
         .to(q(".em-cima"), { yPercent: -24, autoAlpha: 0, duration: 0.3 }, 0.06).fromTo(q(".janela"), { "--v": 0 }, { "--v": 1, duration: 0.2 }, 0.55)
         .fromTo(q(".em-baixo"), { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.2 }, 0.64).to({}, { duration: 0.14 });
     }, el);
-    return () => c.revert();
+    return () => { fim(); c.revert(); };
   }, []);
   return <section className="capa-foto creme" ref={r} data-tom="claro" data-livre><div className="palco"><div className="em-cima">{cima}</div><div className="janela"><Im src={foto} alt={alt} pos={pos} prio sizes="(orientation: portrait) 160vh, 100vw" /></div><div className="em-baixo">{baixo}</div></div></section>;
 }
