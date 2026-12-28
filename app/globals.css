@@ -112,7 +112,7 @@ html.muda .menu { transition: none; }
 /* os dois retratos viram o C e o D */
 .dupla { position: relative; height: 430vh; } .dupla .palco { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; } .dupla canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .dupla .fala { position: absolute; inset: 0; display: grid; place-items: start center; padding: clamp(72px, 9.4vh, 120px) var(--m) 0; text-align: center; pointer-events: none; color: var(--bordo); } .dupla .fala .t2 { font-size: clamp(2.8rem, min(6vw, 10vh), 7rem); } .dupla .fala2 { position: absolute; inset: auto 0 calc(7vh + var(--barra)); text-align: center; padding: 0 var(--m); pointer-events: none; opacity: 0; color: var(--bordo); } .dupla .fala2 .t3 { font-style: italic; }
-@media (max-width: 860px) { .dupla .fala { place-items: end center; padding: 0 var(--m) calc(9vh + var(--barra)); } }
+@media (max-width: 860px) and (orientation: portrait) { .dupla .fala { place-items: end center; padding: 0 var(--m) calc(9vh + var(--barra)); } }
 @media (prefers-reduced-motion: reduce) { .dupla { height: 100vh; } .dupla .fala { display: none; } }
 
 /* retratos em tela cheia */
@@ -243,3 +243,7 @@ html.trava .balao { visibility: hidden; opacity: 0; } @media (max-width: 860px) 
 .porta::after { background: linear-gradient(to top, var(--vinho) 34.5%, rgb(42 7 16 / .74) 46%, rgb(42 7 16 / 0) 74%), linear-gradient(to right, rgb(42 7 16 / .66), rgb(42 7 16 / 0) 52%); }
 @media (orientation: landscape) and (min-width: 861px) { .porta .t1 { font-size: clamp(2.8rem, min(7.4vw, 10.6vh), 8.8rem); } .porta .txt { gap: clamp(8px, 1.8vh, 16px); } }
 @media (max-width: 860px) and (orientation: portrait) { .abertura { padding-bottom: calc(clamp(22px, 4.6vh, 52px) + var(--barra)); } .abertura .t3 { font-size: clamp(2rem, 9.2vw, 3.2rem); } }
+
+/* celular deitado: título acima dos retratos; em pé, os botões do fim deixam livre o canto do WhatsApp */
+@media (max-height: 480px) and (orientation: landscape) { .dupla .fala { padding-top: 22px; } .dupla .fala .t2 { font-size: 1.9rem; } }
+@media (max-width: 860px) { .mural .botoes { width: calc(100% - 78px); } }

@@ -16,7 +16,7 @@ type Solta = { x: number; y: number; w: number; r: number; v: number; f?: number
 const RET_D: Solta[] = [{ x: 0.3, y: 0.52, w: 0.255, r: 0.75, v: 0 }, { x: 0.7, y: 0.6, w: 0.255, r: 0.75, v: 0 }];
 const RET_M: Solta[] = [{ x: 0.3, y: 0.27, w: 0.5, r: 0.75, v: 0 }, { x: 0.7, y: 0.55, w: 0.5, r: 0.75, v: 0 }];
 const EXT_D: Solta[] = [{ x: 0.075, y: 0.24, w: 0.125, r: 0.96, v: 0.8, f: 1 }, { x: 0.925, y: 0.22, w: 0.13, r: 1, v: 1.1, f: 1 }, { x: 0.09, y: 1.02, w: 0.16, r: 1, v: 1.5, f: 1 }, { x: 0.92, y: 1.12, w: 0.16, r: 1, v: 1.9, f: 1 }, { x: 0.5, y: 1.3, w: 0.15, r: 1.028, v: 2.3 }];
-const EXT_M: Solta[] = [{ x: 0.85, y: 0.13, w: 0.32, r: 0.96, v: 0.9, f: 1 }, { x: 0.17, y: 1.26, w: 0.34, r: 1, v: 1.3, f: 1 }, { x: 0.82, y: 1.16, w: 0.36, r: 1, v: 1.8, f: 1 }];
+const EXT_M: Solta[] = [{ x: 0.85, y: 0.13, w: 0.32, r: 0.96, v: 0.9, f: 1 }, { x: 0.17, y: 1.62, w: 0.34, r: 1, v: 1.3, f: 1 }, { x: 0.82, y: 1.9, w: 0.36, r: 1, v: 1.8, f: 1 }];
 const FOTOS = ["/fotos/camila.webp", "/fotos/luana.webp"], SOLTAS = ["temis", "relogio", "aliancas", "autos", "caderno"].map((n) => `/fotos/p/${n}.webp`);
 // caixa de cada letra dentro do monograma
 const CX = [{ x: 0, y: 0, w: 702, h: 772 }, { x: 246, y: 254, w: 657, h: 746 }];
