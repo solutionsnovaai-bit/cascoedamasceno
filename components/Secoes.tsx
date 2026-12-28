@@ -35,7 +35,7 @@ export function Quem() {
     return () => c.revert();
   }, []);
   return (
-    <div className="quem" ref={r}>{advogadas.map((a) => (
+    <div className="ouve" ref={r}>{advogadas.map((a) => (
       <article className="qm" key={a.slug}>
         <Elo href="/advogadas" nome="Advogadas" className="qm-f"><Im src={a.foto} alt={a.alt} pos="50% 30%" sizes="(max-width: 860px) 100vw, 46vw" /></Elo>
         <p className="ar">{a.area}</p><Linhas as="h3" className="t2" linhas={a.curto.split(" ").map((n, i) => (i ? n : `Dra. ${n}`))} />

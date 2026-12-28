@@ -56,17 +56,16 @@ export function Situacoes() {
   );
 }
 
-/** Capa de página: a foto nasce num oval ao lado do título e cresce até a tela inteira. */
+/** Capa de página: a foto aparece inteira num quadro ao lado do título e cresce até a tela toda. */
 export function Capa({ foto, alt, pos, cima, baixo }: { foto: string; alt: string; pos?: string; cima: ReactNode; baixo: ReactNode }) {
   const r = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = r.current!; gsap.registerPlugin(ScrollTrigger);
     const c = gsap.context(() => {
-      const q = gsap.utils.selector(el), pe = () => innerWidth <= 860 && innerHeight > innerWidth;
-      const ini = () => (pe() ? "ellipse(37% 23% at 50% 72%)" : "ellipse(17.5% 39% at 77% 53%)");
+      const q = gsap.utils.selector(el), P = q(".palco")[0] as HTMLElement, R = 2560 / 1703;
+      const ini = () => { const W = P.clientWidth, H = P.clientHeight, m = parseFloat(getComputedStyle(q(".em-cima")[0]).paddingLeft); if (W <= 860 && H > W) { const w = W - 2 * m, h = w / R; return { left: m, top: H * 0.7 - h / 2, width: w, height: h }; } const w = Math.min(W * 0.5, (H - 150) * R), h = w / R; return { left: W - m - w, top: (H - h) / 2 + 26, width: w, height: h }; };
       const t = gsap.timeline({ scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: menosMovimento() ? true : 0.5, invalidateOnRefresh: true, onUpdate: (s) => { el.dataset.tom = s.progress > 0.5 ? "escuro" : "claro"; } } });
-      t.fromTo(q(".janela"), { clipPath: ini }, { clipPath: () => (pe() ? "ellipse(110% 105% at 50% 50%)" : "ellipse(110% 110% at 50% 50%)"), duration: 0.7, ease: "power2.inOut" }, 0)
-        .fromTo(q(".janela img"), { scale: 1.12 }, { scale: 1, duration: 0.7, ease: "power2.inOut" }, 0)
+      t.fromTo(q(".janela"), { left: () => ini().left, top: () => ini().top, width: () => ini().width, height: () => ini().height }, { left: 0, top: 0, width: () => P.clientWidth, height: () => P.clientHeight, duration: 0.7, ease: "power2.inOut" }, 0)
         .to(q(".em-cima"), { yPercent: -24, autoAlpha: 0, duration: 0.3 }, 0.06).fromTo(q(".janela"), { "--v": 0 }, { "--v": 1, duration: 0.2 }, 0.55)
         .fromTo(q(".em-baixo"), { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.2 }, 0.64).to({}, { duration: 0.14 });
     }, el);

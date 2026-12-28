@@ -30,25 +30,22 @@ export function Sobe({ children, className, atraso = 0, espera = false, style }:
   return <div ref={r} className={className} style={style}>{children}</div>;
 }
 
-/** Frase que surge do desfoque: cada palavra ganha foco numa onda da esquerda para a direita. Toca sozinha, uma vez, quando a linha entra na tela. */
+/** Texto grande que sobe linha por linha, uma vez. Só movimento de posição, sem desfoque, para rodar liso no celular; no fim volta a ser texto puro. */
 export function Surge({ texto, className = "" }: { texto: string; className?: string }) {
   const r = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
-    const el = r.current; if (!el || menosMovimento()) return; gsap.registerPlugin(ScrollTrigger);
-    const c = gsap.context(() => {
-      const ps = gsap.utils.toArray<HTMLElement>(".p"), foco = window.matchMedia("(hover: hover)").matches ? 16 : 9;
-      gsap.set(ps, { opacity: 0, y: "0.22em", filter: `blur(${foco}px)` });
-      ScrollTrigger.batch(ps, {
-        start: "top 84%", once: true, interval: 0.06,
-        onEnter: (lote) => {
-          const ls = lote as HTMLElement[], linhas = [...new Set(ls.map((p) => p.offsetTop))].sort((x, y) => x - y);
-          ls.forEach((p) => gsap.to(p, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.5, ease: "power2.out", delay: linhas.indexOf(p.offsetTop) * 0.16 + ((p.offsetLeft - el.offsetLeft) / el.clientWidth) * 0.6, clearProps: "filter,transform" }));
-        },
-      });
-    }, el);
-    return () => c.revert();
-  }, []);
-  return <p ref={r} className={className}>{texto.split(" ").map((t, i) => <span key={i}><span className="p">{t}</span>{" "}</span>)}</p>;
+    const el = r.current; if (!el || menosMovimento()) return; let t: gsap.core.Tween | null = null;
+    const volta = () => { t?.kill(); t = null; el.textContent = texto; };
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return; io.disconnect();
+      el.replaceChildren(...texto.split(" ").flatMap((p) => { const s = document.createElement("span"); s.textContent = p; return [s, document.createTextNode(" ")]; }));
+      const ls = new Map<number, string[]>(); Array.from(el.children).forEach((s) => { const y = (s as HTMLElement).offsetTop; ls.set(y, [...(ls.get(y) ?? []), s.textContent!]); });
+      const dentro = Array.from(ls.values()).map((ps) => { const a = document.createElement("span"), b = document.createElement("span"); a.className = "lin"; a.style.whiteSpace = "nowrap"; b.textContent = ps.join(" ") + " "; a.append(b); return a; });
+      el.replaceChildren(...dentro); t = gsap.fromTo(dentro.map((a) => a.firstChild), { yPercent: 112 }, { yPercent: 0, duration: 0.95, ease: "power4.out", stagger: 0.075, force3D: true, onComplete: volta });
+    }, { threshold: 0.12 });
+    io.observe(el); return () => { io.disconnect(); if (t) volta(); };
+  }, [texto]);
+  return <p ref={r} className={className}>{texto}</p>;
 }
 
 /** Cartaz de uma tela: as frases ficam sempre inteiras e legíveis; a rolagem só faz cada linha deslizar um pouco para o seu lado. */
@@ -69,7 +66,7 @@ export function Foto({ src, alt, className = "", razao = "4 / 5", posicao = "50%
     const el = r.current; if (!el || menosMovimento()) return; gsap.registerPlugin(ScrollTrigger);
     const c = gsap.context(() => {
       gsap.fromTo(el, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "power4.inOut", scrollTrigger: { trigger: el, start: "top 84%" } });
-      gsap.fromTo(el.querySelector("img"), { scale: 1.22 }, { scale: 1.02, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
+      gsap.fromTo(el.querySelector("img"), { scale: 1.08 }, { scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
     });
     return () => c.revert();
   }, []);
