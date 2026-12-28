@@ -23,13 +23,13 @@ export default function Filme({ base, total: qtd, altura = 260, caps, alt, topo 
     const dir = mob ? "m" : "d", total = qtd[dir], ims: (HTMLImageElement | undefined)[] = new Array(total), ok: boolean[] = new Array(total).fill(false);
     const cf = telaF.current, gf = cf?.getContext("2d") ?? null, nf = frente?.[dir] ?? 0, rec: (HTMLImageElement | undefined)[] = [], okF: boolean[] = [];
     let alvo = 0, atual = 0, suja = true, vivo = true, visivel = true, W = 0, H = 0;
-    const mede = () => { const r = c.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, mob ? 2 : 1.6); W = Math.round(r.width * k); H = Math.round(r.height * k); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; if (cf) { cf.width = W; cf.height = H; } } suja = true; };
+    const mede = () => { const r = c.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2); W = Math.round(r.width * k); H = Math.round(r.height * k); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; if (cf) { cf.width = W; cf.height = H; } } suja = true; };
     const suave = (v: number) => { const x = Math.min(1, Math.max(0, v)); return x * x * (3 - 2 * x); };
     let parte = mob ? topo : 1;
     const pinta = (g: CanvasRenderingContext2D, im: HTMLImageElement) => {
       const A = Math.round(H * parte), e = Math.max(W / im.naturalWidth, A / im.naturalHeight), w = im.naturalWidth * e, h = im.naturalHeight * e;
       if (parte < 1) { g.save(); g.beginPath(); g.rect(0, 0, W, A); g.clip(); }
-      g.drawImage(im, (W - w) / 2, (A - h) * 0.5, w, h);
+      g.imageSmoothingQuality = "high"; g.drawImage(im, (W - w) / 2, (A - h) * 0.5, w, h);
       if (parte < 1) g.restore();
     };
     const desenha = () => {

@@ -24,11 +24,11 @@ export function Portas() {
   return (
     <div className="portas vinho" ref={r} data-tom="escuro" data-livre>
       <article className="porta">
-        <div className="foto"><Im src="/fotos/penal.webp" alt="Código Penal encadernado em couro vinho ao lado da estatueta da Justiça" pos="86% 50%" sizes="(max-width: 860px) 160vw, 75vw" /></div>
+        <div className="foto"><Im src="/fotos/penal.webp" alt="Código Penal encadernado em couro vinho ao lado da estatueta da Justiça" pos="100% 50%" sizes="(max-width: 860px) 160vw, 75vw" /></div>
         <div className="txt"><p className="de">Dra. Camila Casco</p><h3 className="t1"><Elo href="/atuacao/penal" nome="Penal">Penal</Elo></h3><p>Da intimação ao último recurso. Investigação, processo e orientação antes de falar com qualquer autoridade.</p><Botao href="/atuacao/penal" nome="Penal" tipo="claro">Entrar em Penal</Botao></div>
       </article>
       <article className="porta">
-        <div className={`foto troca${fam ? " b" : ""}`}><Im src="/fotos/trabalho.webp" alt="Carteira de trabalho brasileira sobre um exemplar da CLT" pos="80% 50%" sizes="(max-width: 860px) 160vw, 75vw" /><Im src="/fotos/familia.webp" alt="Mão de mãe segurando a mão de uma criança" pos="80% 60%" sizes="(max-width: 860px) 160vw, 75vw" /></div>
+        <div className={`foto troca${fam ? " b" : ""}`}><Im src="/fotos/trabalho.webp" alt="Carteira de trabalho brasileira sobre um exemplar da CLT" pos="100% 50%" sizes="(max-width: 860px) 160vw, 75vw" /><Im src="/fotos/familia.webp" alt="Mão de mãe segurando a mão de uma criança" pos="100% 60%" sizes="(max-width: 860px) 160vw, 75vw" /></div>
         <div className="txt"><p className="de">Dra. Luana Damasceno</p><h3 className="t1">Trabalhista<br />e Família</h3><p>Rescisão, jornada e defesa de empresas. Divórcio, guarda, pensão e alvará.</p>
           <div className="botoes"><span onPointerEnter={() => setFam(false)} onFocus={() => setFam(false)}><Botao href="/atuacao/trabalhista" nome="Trabalhista" tipo="claro">Trabalhista</Botao></span><span onPointerEnter={() => setFam(true)} onFocus={() => setFam(true)}><Botao href="/atuacao/familia" nome="Família" tipo="claro">Família</Botao></span></div></div>
       </article>
@@ -50,8 +50,8 @@ export function Situacoes() {
   }, []);
   return (
     <div className="sits-caixa">
-      <ul className="sits" onPointerLeave={() => setN(-1)}>{situacoes.map((d, i) => <li key={d.nome} onPointerEnter={() => setN(i)}><Elo href={d.href} nome={d.area} className="sit"><span className="sit-o" aria-hidden="true"><img src={d.foto.replace("/fotos/", "/fotos/p/")} alt="" loading="lazy" /></span><h3 className="t3">{d.nome}</h3><p className="corpo">{d.texto}</p><span className="ar">{d.area}</span></Elo></li>)}</ul>
-      <div className={`segue${n >= 0 ? " on" : ""}`} ref={s} aria-hidden="true">{situacoes.map((d, i) => <img key={d.nome} className={i === (n < 0 ? ult.current : n) ? "on" : ""} src={d.foto.replace("/fotos/", "/fotos/p/")} alt="" loading="lazy" />)}</div>
+      <ul className="sits" onPointerLeave={() => setN(-1)}>{situacoes.map((d, i) => <li key={d.nome} onPointerEnter={() => setN(i)}><Elo href={d.href} nome={d.area} className="sit"><span className="sit-o" aria-hidden="true"><img src={d.foto.replace("/fotos/", "/fotos/p/")} alt="" loading="lazy" style={{ objectPosition: d.pos }} /></span><h3 className="t3">{d.nome}</h3><p className="corpo">{d.texto}</p><span className="ar">{d.area}</span></Elo></li>)}</ul>
+      <div className={`segue${n >= 0 ? " on" : ""}`} ref={s} aria-hidden="true">{situacoes.map((d, i) => <img key={d.nome} className={i === (n < 0 ? ult.current : n) ? "on" : ""} src={d.foto.replace("/fotos/", "/fotos/p/")} alt="" loading="lazy" style={{ objectPosition: d.pos }} />)}</div>
     </div>
   );
 }

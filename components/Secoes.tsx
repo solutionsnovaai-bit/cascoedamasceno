@@ -2,8 +2,10 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { passos } from "@/lib/site";
-import { menosMovimento } from "./Casca";
+import { advogadas, passos, zap } from "@/lib/site";
+import { Elo, menosMovimento } from "./Casca";
+import Botao from "./Botao";
+import { Linhas, Sobe } from "./Mov";
 import Im from "./Im";
 /* eslint-disable @next/next/no-img-element */
 
@@ -24,7 +26,27 @@ export function Passos() {
   );
 }
 
-const G: [string, number][][] = [[["temis", 0.86], ["escala", 1.3], ["aliancas", 1]], [["relogio", 0.9], ["familia", 1.3], ["autos", 1]], [["penal", 1.5], ["", 0], ["trabalho", 1.5]], [["assina", 1.2], ["caderno", 0.94], ["urso", 1.1]], [["beca", 0.86], ["telefone", 1.2], ["folheia", 1]]];
+/** As duas advogadas, lado a lado e em alturas diferentes; o retrato corre um pouco dentro da moldura. */
+export function Quem() {
+  const r = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (menosMovimento()) return; gsap.registerPlugin(ScrollTrigger);
+    const c = gsap.context(() => { gsap.utils.toArray<HTMLElement>(".qm-f img").forEach((f) => gsap.fromTo(f, { yPercent: -5 }, { yPercent: 5, ease: "none", scrollTrigger: { trigger: f.parentElement, start: "top bottom", end: "bottom top", scrub: true } })); }, r);
+    return () => c.revert();
+  }, []);
+  return (
+    <div className="quem" ref={r}>{advogadas.map((a) => (
+      <article className="qm" key={a.slug}>
+        <Elo href="/advogadas" nome="Advogadas" className="qm-f"><Im src={a.foto} alt={a.alt} pos="50% 30%" sizes="(max-width: 860px) 100vw, 46vw" /></Elo>
+        <p className="ar">{a.area}</p><Linhas as="h3" className="t2" linhas={a.curto.split(" ").map((n, i) => (i ? n : `Dra. ${n}`))} />
+        <Sobe className="qm-t"><p className="corpo">{a.casa}</p><ul>{a.fatos.map(([k, v]) => <li key={k}><span>{k}</span>{v}</li>)}</ul>
+          <Botao href={zap(`Olá, ${a.nome}! Vim pelo site e gostaria de conversar.`, a.numero)}>Falar com a Dra. {a.curto.split(" ")[0]}</Botao></Sobe>
+      </article>))}</div>
+  );
+}
+
+const POS: Record<string, string> = { caderno: "50% 50%", escala: "42% 50%", penal: "100% 50%" };
+const G: [string, number][][] = [[["temis", 0.92], ["escala", 1.3], ["aliancas", 1]], [["relogio", 1], ["familia", 1.3], ["autos", 1]], [["penal", 1.5], ["", 0], ["trabalho", 1.5]], [["assina", 1.2], ["caderno", 1.02], ["urso", 1.1]], [["beca", 1.1], ["telefone", 1.2], ["folheia", 1]]];
 /** Mural em colunas com velocidades próprias; a foto do meio cresce até virar a tela inteira. */
 export function Mural({ foto, alt, children }: { foto: string; alt: string; children: ReactNode }) {
   const r = useRef<HTMLElement>(null);
@@ -43,7 +65,7 @@ export function Mural({ foto, alt, children }: { foto: string; alt: string; chil
   return (
     <section className="mural vinho" ref={r} data-tom="escuro" data-livre>
       <div className="palco">
-        <div className="grade" aria-hidden="true">{G.map((l, k) => <div className="c" key={k}>{l.map(([f, p], i) => f ? <div key={i} style={{ aspectRatio: p }}><img src={`/fotos/p/${f}.webp`} alt="" loading="lazy" /></div> : <div key={i} className="vaga" />)}</div>)}</div>
+        <div className="grade" aria-hidden="true">{G.map((l, k) => <div className="c" key={k}>{l.map(([f, p], i) => f ? <div key={i} style={{ aspectRatio: p }}><img src={`/fotos/p/${f}.webp`} alt="" loading="lazy" style={{ objectPosition: POS[f] ?? "100% 50%" }} /></div> : <div key={i} className="vaga" />)}</div>)}</div>
         <div className="cresce"><Im src={foto} alt={alt} pos="46% 50%" sizes="(orientation: portrait) 160vh, 100vw" /></div>
         <div className="fim">{children}</div>
       </div>

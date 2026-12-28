@@ -16,9 +16,10 @@ export const menu = [
   { href: "/contato", label: "Contato" },
 ];
 
-export type Advogada = { slug: "camila" | "luana"; nome: string; curto: string; area: string; resumo: string; texto: string[]; foto: string; alt: string; fatos: [string, string][]; numero: string; numeroLabel: string; instagram: string };
+export type Advogada = { casa: string; slug: "camila" | "luana"; nome: string; curto: string; area: string; resumo: string; texto: string[]; foto: string; alt: string; fatos: [string, string][]; numero: string; numeroLabel: string; instagram: string };
 export const advogadas: Advogada[] = [
   {
+    casa: "Quase sempre o papel acabou de chegar, e ninguém da casa sabe direito o que ele quer dizer. A Camila lê, explica em que posição você está e só então fala do próximo passo.",
     slug: "camila", nome: "Dra. Camila Casco", curto: "Camila Casco", area: "Penal e Processual Penal",
     resumo: "Criminalista. Da primeira intimação ao último recurso.",
     texto: [
@@ -30,6 +31,7 @@ export const advogadas: Advogada[] = [
     numero: "5511995288898", numeroLabel: "(11) 99528-8898", instagram: "camilacasco",
   },
   {
+    casa: "Trabalho e família são os dois lugares onde a vida acontece. A Luana confere contrato, ponto e holerite com o mesmo cuidado que dá à guarda, à pensão e à rotina dos filhos.",
     slug: "luana", nome: "Dra. Luana Damasceno", curto: "Luana Damasceno", area: "Trabalhista e Família",
     resumo: "Trabalho e família, com documento na mão e conversa clara.",
     texto: [
@@ -57,7 +59,7 @@ export const areas: Area[] = [
     chamada: "Antes de falar, entenda em que posição você está.",
     abertura: "Quase ninguém se prepara para precisar de uma criminalista. A intimação chega num dia comum, com data marcada e pouca explicação. O primeiro trabalho é entender o que ela pede e em que posição você está.",
     foto: "/fotos/penal.webp", alt: "Código Penal encadernado em couro vinho, estatueta da Justiça e um inquérito amarrado com fitilho", pos: "80% 50%",
-    detalhe: "/fotos/autos.webp", detalheAlt: "Autos de processo amarrados com fitilho vinho e um óculos de armação fina em cima", detalhePos: "70% 50%",
+    detalhe: "/fotos/autos.webp", detalheAlt: "Autos de processo amarrados com fitilho vinho e um óculos de armação fina em cima", detalhePos: "100% 50%",
     grupos: [{ itens: [
       { nome: "Você recebeu uma intimação", texto: "Pode ser como testemunha, investigado ou vítima. Cada posição tem direitos e deveres diferentes." },
       { nome: "Existe um inquérito em andamento", texto: "A defesa pode consultar o que já foi documentado e acompanhar os próximos atos." },
@@ -125,7 +127,7 @@ export const areas: Area[] = [
     chamada: "O que foi combinado em casa precisa estar escrito.",
     abertura: "Separar uma casa em duas mexe com dinheiro, com rotina e com gente pequena. O papel da advogada é transformar o que a família precisa em acordo escrito e, quando não há acordo, levar o caso ao juiz com calma e prova.",
     foto: "/fotos/familia.webp", alt: "Mão de mãe segurando a mão de uma criança, ao lado de uma casinha de madeira e duas alianças", pos: "80% 60%",
-    detalhe: "/fotos/urso.webp", detalheAlt: "Celular gravando num tripé ao lado de um ursinho de pano e de um documento", detalhePos: "72% 50%",
+    detalhe: "/fotos/urso.webp", detalheAlt: "Celular gravando num tripé ao lado de um ursinho de pano e de um documento", detalhePos: "90% 50%",
     grupos: [{ itens: [
       { nome: "Vocês decidiram se separar", texto: "Com acordo pode ser mais simples. Sem acordo, o juiz decide o que ficou em aberto." },
       { nome: "A guarda precisa ser definida ou revista", texto: "Convivência, escola, viagens e quem decide o quê." },
@@ -157,18 +159,18 @@ export const areas: Area[] = [
 ];
 export const area = (s: string) => areas.find((a) => a.slug === s);
 
-export const situacoes: { nome: string; texto: string; foto: string; href: string; area: string }[] = [
-  { nome: "Chegou uma intimação", texto: "Descubra se você foi chamado como testemunha, investigado ou vítima.", foto: "/fotos/autos.webp", href: "/atuacao/penal", area: "Penal" },
-  { nome: "Alguém foi preso", texto: "Saiba onde a pessoa está e quando ela será ouvida por um juiz.", foto: "/fotos/temis.webp", href: "/atuacao/penal", area: "Penal" },
-  { nome: "Fui demitido e a conta não fecha", texto: "A rescisão se confere com contrato, ponto e holerite na mão.", foto: "/fotos/trabalho.webp", href: "/atuacao/trabalhista", area: "Trabalhista" },
-  { nome: "Minha empresa vai mudar a escala", texto: "Turno, folga e folha precisam fechar com a nova jornada.", foto: "/fotos/escala.webp", href: "/atuacao/trabalhista", area: "Trabalhista" },
-  { nome: "Vamos nos separar", texto: "Com acordo ou sem, tudo precisa ficar escrito do jeito certo.", foto: "/fotos/aliancas.webp", href: "/atuacao/familia", area: "Família" },
-  { nome: "Meu filho aparece em vídeo pago", texto: "A rede social pode pedir um alvará, e o prazo costuma ser curto.", foto: "/fotos/urso.webp", href: "/atuacao/familia", area: "Família" },
+export const situacoes: { nome: string; texto: string; foto: string; pos: string; href: string; area: string }[] = [
+  { nome: "Chegou uma intimação", texto: "Descubra se você foi chamado como testemunha, investigado ou vítima.", foto: "/fotos/autos.webp", pos: "100% 50%", href: "/atuacao/penal", area: "Penal" },
+  { nome: "Alguém foi preso", texto: "Saiba onde a pessoa está e quando ela será ouvida por um juiz.", foto: "/fotos/temis.webp", pos: "100% 50%", href: "/atuacao/penal", area: "Penal" },
+  { nome: "Fui demitido e a conta não fecha", texto: "A rescisão se confere com contrato, ponto e holerite na mão.", foto: "/fotos/trabalho.webp", pos: "100% 50%", href: "/atuacao/trabalhista", area: "Trabalhista" },
+  { nome: "Minha empresa vai mudar a escala", texto: "Turno, folga e folha precisam fechar com a nova jornada.", foto: "/fotos/escala.webp", pos: "42% 50%", href: "/atuacao/trabalhista", area: "Trabalhista" },
+  { nome: "Vamos nos separar", texto: "Com acordo ou sem, tudo precisa ficar escrito do jeito certo.", foto: "/fotos/aliancas.webp", pos: "100% 50%", href: "/atuacao/familia", area: "Família" },
+  { nome: "A pensão parou de cair", texto: "Existem caminhos para cobrar, e os comprovantes são o começo.", foto: "/fotos/familia.webp", pos: "100% 50%", href: "/atuacao/familia", area: "Família" },
 ];
 
 export const passos = [
-  { nome: "Você conta", texto: "Do seu jeito, sem precisar saber o termo certo. O sigilo vale desde a primeira mensagem.", foto: "/fotos/telefone.webp", alt: "Telefone antigo cor de marfim sobre linho", pos: "66% 50%" },
-  { nome: "A gente lê", texto: "Intimação, contrato, holerite, certidão. Os documentos mostram o que a memória deixa passar.", foto: "/fotos/folheia.webp", alt: "Mãos folheando um processo", pos: "60% 50%" },
-  { nome: "Você entende", texto: "Explicamos o cenário em português claro: o que existe, o que é possível e o que não é.", foto: "/fotos/autos.webp", alt: "Autos de processo com óculos em cima", pos: "72% 50%" },
-  { nome: "Seguimos juntos", texto: "Se decidir contratar, a advogada que ouviu você é a mesma que acompanha o caso.", foto: "/fotos/assina.webp", alt: "Mão assinando um documento", pos: "62% 50%" },
+  { nome: "Você conta", texto: "Do seu jeito, sem precisar saber o termo certo. O sigilo vale desde a primeira mensagem.", foto: "/fotos/telefone.webp", alt: "Telefone antigo cor de marfim sobre linho", pos: "100% 50%" },
+  { nome: "A gente lê", texto: "Intimação, contrato, holerite, certidão. Os documentos mostram o que a memória deixa passar.", foto: "/fotos/folheia.webp", alt: "Mãos folheando um processo", pos: "100% 50%" },
+  { nome: "Você entende", texto: "Explicamos o cenário em português claro: o que existe, o que é possível e o que não é.", foto: "/fotos/autos.webp", alt: "Autos de processo com óculos em cima", pos: "100% 50%" },
+  { nome: "Seguimos juntos", texto: "Se decidir contratar, a advogada que ouviu você é a mesma que acompanha o caso.", foto: "/fotos/assina.webp", alt: "Mão assinando um documento", pos: "100% 50%" },
 ];

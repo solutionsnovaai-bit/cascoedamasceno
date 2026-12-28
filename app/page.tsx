@@ -4,8 +4,8 @@ import Botao from "@/components/Botao";
 import Nomao from "@/components/Nomao";
 import { Elo } from "@/components/Casca";
 import { Duvidas, Portas, Situacoes } from "@/components/Areas";
-import { Foto, Frases, Linhas, Sobe } from "@/components/Mov";
-import { Mural, Passos } from "@/components/Secoes";
+import { Cartaz, Foto, Linhas, Sobe } from "@/components/Mov";
+import { Mural, Passos, Quem } from "@/components/Secoes";
 import { advogadas, areas, zap } from "@/lib/site";
 import quadros from "@/lib/quadros.json";
 
@@ -25,7 +25,7 @@ export default function Home() {
           { de: 0.25, ate: 0.5, classe: "cap2", no: <p className="t2">Sente.<br />Conte do<br />começo.</p> },
         ]} />
 
-      <Frases frases={["Uma intimação.", "Uma demissão.", "Uma separação.", "Cada uma pede quem conheça o assunto."]} />
+      <Cartaz frases={["Uma intimação.", "Uma demissão.", "Uma separação."]} fim="Cada uma pede quem conheça o assunto." />
       <Dupla />
 
       <section className="creme faixa portas-t" data-tom="claro">
@@ -34,11 +34,15 @@ export default function Home() {
       <Portas />
 
       <section className="creme faixa vao" data-tom="claro">
+        <Linhas linhas={["Quem vai", "ouvir você"]} /><Quem />
+      </section>
+
+      <section className="linho faixa vao" data-tom="claro">
         <Linhas linhas={["O que", "aconteceu?"]} /><Situacoes />
       </section>
 
       <section className="oab vinho" data-tom="escuro">
-        <Foto src="/fotos/beca.webp" alt="Beca preta de advocacia dobrada, com faixa de cetim vinho" razao="auto" posicao="86% 50%" />
+        <Foto src="/fotos/beca.webp" alt="Beca preta de advocacia dobrada, com faixa de cetim vinho" razao="auto" posicao="100% 50%" />
         <div className="oab-t faixa"><Linhas linhas={["Elas também", "defendem quem", "defende."]} />
           <Sobe className="corpo"><p>Na OAB Penha de França, a Dra. Luana preside a Comissão de Direitos e Prerrogativas e a Dra. Camila é a vice-presidente. É a comissão que age quando uma advogada ou um advogado é impedido de trabalhar.</p><p>Em outubro de 2025, as duas mediaram o painel sobre prerrogativas na fase policial, no simpósio da Regional Leste da OAB SP.</p><p><Elo className="elo" href="/advogadas" nome="Advogadas">Conhecer as advogadas</Elo></p></Sobe></div>
       </section>

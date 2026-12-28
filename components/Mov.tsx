@@ -51,30 +51,15 @@ export function Surge({ texto, className = "" }: { texto: string; className?: st
   return <p ref={r} className={className}>{texto.split(" ").map((t, i) => <span key={i}><span className="p">{t}</span>{" "}</span>)}</p>;
 }
 
-/** Frases curtas que surgem do desfoque e se desfazem enquanto a próxima chega. A rolagem escolhe a frase; o movimento tem tempo próprio. */
-export function Frases({ frases, children }: { frases: string[]; children?: ReactNode }) {
+/** Cartaz de uma tela: as frases ficam sempre inteiras e legíveis; a rolagem só faz cada linha deslizar um pouco para o seu lado. */
+export function Cartaz({ frases, fim }: { frases: string[]; fim: string }) {
   const r = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = r.current; if (!el || menosMovimento()) return; gsap.registerPlugin(ScrollTrigger);
-    const c = gsap.context(() => {
-      const fs = gsap.utils.toArray<HTMLElement>(".fr"), ps = fs.map((f) => Array.from(f.querySelectorAll<HTMLElement>(".p, .fr-fim"))), foco = window.matchMedia("(hover: hover)").matches ? 22 : 12; let atual = -1;
-      gsap.set(ps.flat(), { opacity: 0, filter: `blur(${foco}px)`, y: "0.24em" }); gsap.set(fs, { visibility: "hidden" });
-      const vai = (n: number) => {
-        if (n === atual) return; const s = n > atual ? 1 : -1, sai = ps[atual], fSai = fs[atual]; atual = n;
-        if (sai) { gsap.killTweensOf(sai); gsap.to(sai, { opacity: 0, filter: `blur(${foco}px)`, y: `${-0.24 * s}em`, duration: 0.6, ease: "power2.in", stagger: { amount: 0.16 }, onComplete: () => { if (fs[atual] !== fSai) gsap.set(fSai, { visibility: "hidden" }); } }); }
-        gsap.killTweensOf(ps[n]); gsap.set(fs[n], { visibility: "visible" });
-        gsap.fromTo(ps[n], { opacity: 0, filter: `blur(${foco}px)`, y: `${0.24 * s}em` }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 1.25, ease: "power2.out", delay: sai ? 0.62 : 0, stagger: { amount: 0.5 } });
-      };
-      ScrollTrigger.create({ trigger: el, start: "top 82%", end: "bottom bottom", onEnter: () => vai(0) });
-      ScrollTrigger.create({ trigger: el, start: "top top", end: "bottom bottom", onUpdate: (s) => vai(Math.min(fs.length - 1, Math.floor(s.progress * fs.length))) });
-    }, el);
+    const c = gsap.context(() => { gsap.utils.toArray<HTMLElement>(".cz > *").forEach((l, i) => { const v = i % 2 ? -1 : 1; gsap.fromTo(l, { x: () => -innerWidth * 0.05 * v }, { x: () => innerWidth * 0.05 * v, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.7, invalidateOnRefresh: true } }); }); }, el);
     return () => c.revert();
-  }, [frases.length]);
-  return (
-    <section className="frases vinho" ref={r} data-tom="escuro" style={{ "--n": frases.length } as CSSProperties}>
-      <div className="palco">{frases.map((f, i) => <div className="fr" key={i}><p>{f.split(" ").map((t, k) => <span key={k}><span className="p">{t}</span>{" "}</span>)}</p>{i === frases.length - 1 && children ? <div className="fr-fim">{children}</div> : null}</div>)}</div>
-    </section>
-  );
+  }, []);
+  return <section className="cartaz vinho" ref={r} data-tom="escuro"><div className="cz">{frases.map((f) => <Linhas key={f} as="p" className="cz-l" linhas={[f]} />)}</div><Linhas as="p" className="t3 cz-f" linhas={[fim]} /></section>;
 }
 
 /** Foto que abre da esquerda para a direita, com leve recuo de câmera. */
