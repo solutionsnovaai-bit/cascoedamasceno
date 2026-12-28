@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import { advogadas, menu, site, zap } from "@/lib/site";
 import { Elo } from "./Casca";
 import Assinatura from "./Assinatura";
@@ -13,7 +14,8 @@ export default function Rodape() {
         <nav aria-label="Páginas"><ul>{[{ href: "/", label: "Início" }, ...menu].map((m) => <li key={m.href}><Elo href={m.href} nome={m.label}>{m.label}</Elo></li>)}</ul></nav>
       </div>
       <Assinatura />
-      <div className="fecho"><span>{site.completo}. {site.regiao}.</span><span>Conteúdo informativo. Imagens ilustrativas.</span></div>
+      <div className="fecho"><span>{site.completo}. {site.regiao}.</span><span>Conteúdo informativo. Imagens ilustrativas.</span>
+        <a className="credito" href="https://www.instagram.com/nova.ai.solutions/" target="_blank" rel="noopener noreferrer">Desenvolvido por <img src="/credito.webp" alt="" width={28} height={26} loading="lazy" /> Nova Solutions</a></div>
     </footer>
   );
 }

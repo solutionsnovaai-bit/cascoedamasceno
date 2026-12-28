@@ -247,3 +247,7 @@ html.trava .balao { visibility: hidden; opacity: 0; } @media (max-width: 860px) 
 /* celular deitado: título acima dos retratos; em pé, os botões do fim deixam livre o canto do WhatsApp */
 @media (max-height: 480px) and (orientation: landscape) { .dupla .fala { padding-top: 22px; } .dupla .fala .t2 { font-size: 1.9rem; } }
 @media (max-width: 860px) { .mural .botoes { width: calc(100% - 78px); } }
+
+/* crédito no fim da página */
+.rodape .fecho { align-items: center; } .credito { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; color: var(--suave); transition: color .3s; } .credito img { width: 28px; height: auto; transition: transform .6s var(--mola); } @media (hover: hover) { .credito:hover { color: var(--creme); } .credito:hover img { transform: translateY(-3px) rotate(-6deg); } }
+@media (min-width: 861px) { .rodape .fecho { padding-right: 110px; } }
